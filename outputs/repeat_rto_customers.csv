@@ -1,0 +1,4 @@
+customer_segment,orders,rto_pct
+"Repeat, has prior RTO",4521,36.5
+First-time buyer,6918,30.44
+"Repeat, no prior RTO",11865,25.35

@@ -1,0 +1,6 @@
+lever,rto_prevented_sample,rto_prevented_annual,savings_lakh_inr_base
+Prepaid nudge (medium/high-risk COD),830,24900.0,87.2
+Pre-ship COD confirmation (high-risk),574,17220.0,60.3
+Address validation + map pin / DIGIPIN,535,16050.0,56.2
+Courier first-attempt SLA (<= 2 days),408,12240.0,42.8
+NDR self-serve reschedule (24h),584,17520.0,61.3

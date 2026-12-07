@@ -1,0 +1,9 @@
+city_tier,payment_mode,orders,rto_pct
+Metro,COD,9633,19.6
+Metro,Prepaid,11029,1.61
+Tier 1,COD,4290,26.67
+Tier 1,Prepaid,2800,2.21
+Tier 2,COD,4643,35.06
+Tier 2,Prepaid,1802,3.44
+Tier 3,COD,4738,44.41
+Tier 3,Prepaid,1065,6.29

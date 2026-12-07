@@ -1,0 +1,4 @@
+courier,orders,avg_days_to_first_attempt,rto_pct
+Courier C,5717,2.14,31.31
+Courier B,8130,2.16,29.11
+Courier A,9457,2.16,27.57
