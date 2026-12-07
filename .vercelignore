@@ -1,0 +1,5 @@
+# Deploy only the static showcase site. The analysis code stays in the repo
+# but is not uploaded to Vercel, so its Python runtime detection never runs.
+/*
+!site
+!vercel.json

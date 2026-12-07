@@ -2,6 +2,8 @@
 
 ![Role](https://img.shields.io/badge/Role-Business%20Analyst-1f6feb) ![Domain](https://img.shields.io/badge/Domain-Last--mile%20logistics%20%7C%20E--commerce-d1495b) ![Python](https://img.shields.io/badge/Python-pandas%20%7C%20matplotlib-3776AB) ![SQL](https://img.shields.io/badge/SQL-SQLite-003B57)
 
+🌐 **Live demo:** [cod-rto-reduction-ba-case-study-ilvelo93x.vercel.app](https://cod-rto-reduction-ba-case-study-ilvelo93x.vercel.app) (production alias, if enabled: [cod-rto-reduction-ba-case-study.vercel.app](https://cod-rto-reduction-ba-case-study.vercel.app)). A static showcase of this case study, served from [`site/`](site/).
+
 > **One in four cash-on-delivery orders in India is shipped, never delivered, and sent back to the seller.** This project takes a mid-size Indian D2C brand through a full BA engagement: research, BRD, stakeholders, AS-IS/TO-BE processes, user stories, gap analysis, KPIs, a data analysis that sizes the problem, and a traceability matrix. The result is a plan to bring blended RTO from **17.8% to ~10.5%** and save about **₹3 crore a year** (simulated).
 
 ---
@@ -113,6 +115,7 @@ This regenerates `data/orders_synthetic.csv`, runs every SQL query in `sql/rto_k
 ├── outputs/         KPI tables (CSV) + findings.md
 ├── docs/            BRD, stakeholders, process maps, user stories, gap analysis, KPIs
 ├── deliverables/    build_rtm.py + Requirements Traceability Matrix (.xlsx/.csv)
+├── site/            static showcase website deployed on Vercel (HTML/CSS, no build step)
 └── run_all.sh
 ```
 

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cutting COD RTO in Indian D2C e-commerce · Business Analysis Case Study · Payaswini N</title>
+<meta name="description" content="A business analysis case study on reducing cash-on-delivery Return-to-Origin (RTO) for Indian D2C brands: BRD, user stories, KPIs, data analysis and a simulated business case.">
+<meta property="og:title" content="Cutting COD RTO in Indian D2C e-commerce: a BA case study">
+<meta property="og:description" content="Blended RTO 17.8% → ~10.5% and about ₹3 crore a year saved (simulated) for a mid-size Indian D2C brand.">
+<meta property="og:image" content="charts/08_tobe_rto_bridge.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <nav class="wrap nav">
+    <a class="brand" href="#top">📦 COD RTO Case Study</a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <ul class="links">
+      <li><a href="#problem">Problem</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#findings">Findings</a></li>
+      <li><a href="#business-case">Business case</a></li>
+      <li><a href="#recommendations">Recommendations</a></li>
+      <li><a href="#kpis">KPIs</a></li>
+      <li><a href="#deliverables">Deliverables</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Business Analyst · Last-mile logistics · E-commerce</p>
+    <h1>Cutting Cash-on-Delivery Return-to-Origin (RTO) in Indian D2C e-commerce</h1>
+    <p class="lead"><strong>One in four cash-on-delivery orders in India is shipped, never delivered, and sent back to the seller.</strong> This case study takes a mid-size Indian D2C brand through a full BA engagement: research, BRD, stakeholders, AS-IS/TO-BE processes, user stories, gap analysis, KPIs, a data analysis that sizes the problem, and a traceability matrix.</p>
+    <div class="stats">
+      <div class="stat"><span class="num">17.8% → 10.5%</span><span class="lbl">blended RTO (simulated)</span></div>
+      <div class="stat"><span class="num">~₹3.1 cr</span><span class="lbl">savings / year (range ₹1.4–4.9 cr)</span></div>
+      <div class="stat"><span class="num">~87,900</span><span class="lbl">RTOs avoided / year</span></div>
+      <div class="stat"><span class="num">13x</span><span class="lbl">COD vs prepaid RTO</span></div>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/payaswini126/cod-rto-reduction-ba-case-study">View on GitHub</a>
+      <a class="btn" href="https://github.com/payaswini126/cod-rto-reduction-ba-case-study/blob/main/docs/01_BRD.md">Read the BRD</a>
+    </div>
+    <p class="note">⚠️ Order data is <strong>synthetic</strong>, calibrated to the public reports cited below. See <a href="#data">About the data</a>.</p>
+  </div>
+</section>
+
+<section id="problem" class="wrap">
+  <h2>1. The problem</h2>
+  <p><strong>RTO (Return to Origin)</strong> happens when a shipment can't be delivered (customer refuses, isn't home, address not found, phone off) and goes back to the seller. In India it is concentrated in <strong>Cash-on-Delivery</strong> orders.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Public benchmark</th><th>Figure</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>COD vs prepaid RTO, D2C brands FY25</td><td><strong>~26% COD vs &lt; 2% prepaid</strong></td><td>Shipway ShipNotes <a href="#s2">[2]</a></td></tr>
+      <tr><td>COD RTO, ClickPost D2C network FY2026</td><td><strong>37.5% COD vs 5.3% prepaid</strong></td><td>ClickPost <a href="#s1">[1]</a></td></tr>
+      <tr><td>Meesho undelivered COD orders FY25</td><td><strong>22.3% COD vs 2.7% prepaid</strong></td><td>Meesho prospectus via ClickPost <a href="#s1">[1]</a></td></tr>
+      <tr><td>Festive peak RTO (Nov 2025)</td><td><strong>39.2%</strong>; brands that fixed operations got to <strong>21%</strong> by Mar 2026</td><td>Unicommerce India D2C Report 2026 <a href="#s3">[3]</a></td></tr>
+      <tr><td>Loaded cost of one RTO</td><td><strong>~₹350</strong> typical (₹285–₹490); <strong>₹561</strong> incl. blocked capital &amp; damage</td><td>ClickPost <a href="#s1">[1]</a>, Razorpay <a href="#s4">[4]</a></td></tr>
+      <tr><td>Slow first attempt</td><td><strong>22%</strong> RTO if attempted in 1–2 days, <strong>27%</strong> if later</td><td>Shipway <a href="#s2">[2]</a></td></tr>
+      <tr><td>Address quality</td><td><strong>20–30%</strong> of written PIN codes are wrong; a PIN code covers <strong>~170 km²</strong> on average</td><td>arXiv <a href="#s6">[6]</a>, India Post DIGIPIN <a href="#s7">[7]</a></td></tr>
+      <tr><td>Last-mile share of delivery cost</td><td><strong>~30–35%</strong> in India vs 10–12% in structured-address countries</td><td>arXiv <a href="#s5">[5]</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="callout"><strong>Why it matters:</strong> each RTO costs forward and reverse shipping, packaging, damage and weeks of blocked inventory, and earns no revenue. For a brand shipping ~1 lakh orders a month, that is <strong>₹7+ crore a year</strong> of pure leakage, plus wasted marketing spend and annoyed customers.</p>
+</section>
+
+<section id="approach" class="wrap">
+  <h2>2. Approach: the BA lifecycle</h2>
+  <ol class="flow">
+    <li>Research &amp; benchmarks</li><li>Stakeholder analysis</li><li>AS-IS process &amp; pain points</li>
+    <li>Data analysis: size root causes</li><li>Gap analysis</li><li>TO-BE process &amp; BRD</li>
+    <li>User stories + acceptance criteria</li><li>KPIs &amp; RTM</li><li>Business case simulation</li>
+  </ol>
+</section>
+
+<section id="data" class="wrap">
+  <h2>3. About the data</h2>
+  <div class="warn">
+    <p><strong>⚠️ The dataset is synthetic.</strong> No public shipment-level Indian RTO dataset exists, so <a href="https://github.com/payaswini126/cod-rto-reduction-ba-case-study/blob/main/data/generate_synthetic_orders.py">generate_synthetic_orders.py</a> creates <strong>40,000 orders (FY 2025-26)</strong> across 22 cities in 4 tiers, 5 categories and 3 couriers. It is <strong>calibrated to the public benchmarks above</strong>: COD vs prepaid gap, tier gradient, festive spike, first-attempt delay effect and address quality. The method and the order of magnitude carry over to real data; the exact numbers do not describe any real brand.</p>
+  </div>
+  <p class="muted">Fields: order date, city &amp; tier, category, order value, payment mode, customer prior orders / RTOs, address quality score, PIN-locality mismatch, phone validity, courier, days to first attempt, attempts, NDR reason, final status.</p>
+</section>
+
+<section id="findings" class="wrap">
+  <h2>4. Key findings</h2>
+  <div class="cards">
+    <div class="card"><span class="k">29.0% vs 2.2%</span><p><strong>COD is the problem.</strong> COD RTO is 13x prepaid; COD is 58% of orders but ~95% of RTOs.</p></div>
+    <div class="card"><span class="k">44% vs 20%</span><p><strong>Geography.</strong> Tier 3 COD RTO vs Metro.</p></div>
+    <div class="card"><span class="k">38%</span><p><strong>Festive season</strong> COD RTO (vs ~26% in a normal month), in line with Unicommerce's 39% peak.</p></div>
+    <div class="card"><span class="k">~46%</span><p><strong>Intent drives RTOs</strong> (refused, cash not ready, fake orders). ~35% come from customers not available or reachable, ~20% from bad addresses.</p></div>
+    <div class="card"><span class="k">53% vs 17%</span><p><strong>Address quality.</strong> COD RTO for poor addresses vs well-structured ones.</p></div>
+    <div class="card"><span class="k">25% vs 51%</span><p><strong>Speed.</strong> COD RTO when attempted within 2 days vs at 5+ days.</p></div>
+    <div class="card"><span class="k">36.5%</span><p><strong>Repeat offenders.</strong> Customers with a prior RTO return this share of COD orders.</p></div>
+    <div class="card"><span class="k">~₹7.5 cr</span><p><strong>Size of the problem.</strong> ~2.1 lakh RTOs a year at ₹350 per RTO.</p></div>
+  </div>
+
+  <div class="gallery">
+    <figure><a href="charts/01_rto_by_payment_mode.png"><img loading="lazy" src="charts/01_rto_by_payment_mode.png" alt="Bar chart: RTO rate by payment mode, COD vs prepaid"></a><figcaption>RTO by payment mode</figcaption></figure>
+    <figure><a href="charts/02_rto_by_city_tier.png"><img loading="lazy" src="charts/02_rto_by_city_tier.png" alt="Bar chart: RTO rate by city tier and payment mode"></a><figcaption>RTO by city tier</figcaption></figure>
+    <figure class="wide"><a href="charts/03_monthly_rto_trend.png"><img loading="lazy" src="charts/03_monthly_rto_trend.png" alt="Line chart: monthly RTO trend with festive peak"></a><figcaption>Monthly RTO trend</figcaption></figure>
+    <figure class="wide"><a href="charts/04_ndr_reason_pareto.png"><img loading="lazy" src="charts/04_ndr_reason_pareto.png" alt="Pareto chart: last failed-attempt (NDR) reasons for RTO orders"></a><figcaption>Why orders come back: NDR reason Pareto</figcaption></figure>
+    <figure><a href="charts/05_rto_by_address_quality.png"><img loading="lazy" src="charts/05_rto_by_address_quality.png" alt="Bar chart: COD RTO by address quality band"></a><figcaption>RTO by address quality</figcaption></figure>
+    <figure><a href="charts/06_rto_by_first_attempt_delay.png"><img loading="lazy" src="charts/06_rto_by_first_attempt_delay.png" alt="Bar chart: COD RTO by days to first delivery attempt"></a><figcaption>RTO by first-attempt delay</figcaption></figure>
+  </div>
+</section>
+
+<section id="business-case" class="wrap">
+  <h2>5. Risk score &amp; TO-BE business case</h2>
+  <p>A simple, explainable <strong>points-based risk score</strong> (payment mode, RTO history, phone validity, address quality, PIN mismatch, tier, first-time buyer, high-value COD), checked on Jan–Mar 2026, splits orders into <strong>Low 5% / Medium 23% / High 41% RTO</strong>. <strong>The riskiest 20% of orders hold 51% of RTOs.</strong> That makes targeted action possible without adding friction for everyone.</p>
+  <figure class="full"><a href="charts/07_risk_score_performance.png"><img loading="lazy" src="charts/07_risk_score_performance.png" alt="Risk score performance: RTO rate by risk band and capture curve"></a><figcaption>Risk score performance</figcaption></figure>
+  <figure class="full"><a href="charts/08_tobe_rto_bridge.png"><img loading="lazy" src="charts/08_tobe_rto_bridge.png" alt="Bridge chart: blended RTO from 17.8% AS-IS to 10.5% TO-BE by lever"></a><figcaption>AS-IS → TO-BE RTO bridge</figcaption></figure>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Lever (TO-BE)</th><th class="r">RTOs avoided / yr</th><th class="r">Savings (₹ lakh)</th></tr></thead>
+    <tbody>
+      <tr><td>Prepaid nudge for medium/high-risk COD</td><td class="r">~24,900</td><td class="r">~87</td></tr>
+      <tr><td>NDR self-serve reschedule (link within 1 h, re-attempt within 24 h)</td><td class="r">~17,500</td><td class="r">~61</td></tr>
+      <tr><td>Pre-ship WhatsApp/IVR confirmation (high-risk COD)</td><td class="r">~17,200</td><td class="r">~60</td></tr>
+      <tr><td>Address validation + map pin / DIGIPIN</td><td class="r">~16,100</td><td class="r">~56</td></tr>
+      <tr><td>Courier first-attempt SLA (≤ 2 days)</td><td class="r">~12,200</td><td class="r">~43</td></tr>
+      <tr class="total"><td>Total</td><td class="r">~87,900</td><td class="r">~₹3.1 crore<br><span class="muted">range ₹1.4–4.9 cr</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><strong>Impact:</strong> blended RTO <strong>17.8% → 10.5%</strong> (−41%), COD RTO ~29% → ~19%. That is roughly <strong>₹2.6 crore net</strong> after ~₹17 lakh of prepaid incentives and ~₹26 lakh of margin lost on genuine orders cancelled at confirmation (40% margin on ~₹64 lakh GMV). Every assumption sits at the top of <a href="https://github.com/payaswini126/cod-rto-reduction-ba-case-study/blob/main/analysis/rto_analysis.py">analysis/rto_analysis.py</a> and can be changed.</p>
+</section>
+
+<section id="recommendations" class="wrap">
+  <h2>6. Recommendations (prioritised)</h2>
+  <div class="phases">
+    <div class="phase"><h3>Quick wins <span>0–6 weeks</span></h3><ul><li>NDR self-serve WhatsApp flow</li><li>PIN-locality validation and mandatory landmark at checkout</li><li>Weekly courier SLA scorecard</li></ul></div>
+    <div class="phase"><h3>Core <span>6–12 weeks</span></h3><ul><li>Risk score at checkout</li><li>Pre-ship confirmation for the High band</li><li>Targeted prepaid nudge (A/B tested)</li></ul></div>
+    <div class="phase"><h3>Next</h3><ul><li>Prepaid-only rule for serial-RTO customers</li><li>Map pin / DIGIPIN capture shared with couriers</li><li>Volume allocation by courier SLA per PIN code</li><li>Ops-configurable thresholds for festive peaks</li></ul></div>
+  </div>
+</section>
+
+<section id="kpis" class="wrap">
+  <h2>7. KPIs</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>KPI</th><th>Formula</th><th>Baseline (sample)</th><th>Target</th><th>Owner</th></tr></thead>
+    <tbody>
+      <tr><td>Blended RTO rate</td><td>RTO shipments ÷ shipped orders</td><td>17.8%</td><td>≤ 11%</td><td>Head of Ops</td></tr>
+      <tr><td>COD RTO rate</td><td>COD RTO ÷ COD shipped</td><td>29.0%</td><td>≤ 20%</td><td>Head of Ops</td></tr>
+      <tr><td>Prepaid RTO rate</td><td>Prepaid RTO ÷ prepaid shipped</td><td>2.2%</td><td>≤ 2.5% (guardrail)</td><td>Head of Ops</td></tr>
+      <tr><td>COD : Prepaid RTO ratio</td><td>COD RTO rate ÷ prepaid RTO rate</td><td>13x</td><td>5–10x</td><td>Analytics</td></tr>
+      <tr><td>Prepaid share</td><td>Prepaid orders ÷ all orders</td><td>41.7%</td><td>+8 pp</td><td>Growth</td></tr>
+      <tr><td>First-attempt delivery rate</td><td>Delivered on 1st attempt ÷ shipped</td><td>69.8%</td><td>≥ 80%</td><td>Logistics lead</td></tr>
+      <tr><td>First attempt ≤ 2 days (SLA)</td><td>1st attempt ≤ 2 days ÷ shipped</td><td>71.6%</td><td>≥ 85%</td><td>Logistics lead</td></tr>
+      <tr><td>NDR rate</td><td>Shipments with ≥ 1 failed attempt ÷ shipped</td><td>30.3%</td><td>−30%</td><td>Logistics lead</td></tr>
+      <tr><td>NDR → delivered recovery</td><td>NDR shipments finally delivered ÷ NDR shipments</td><td>41.1%</td><td>≥ 55%</td><td>CX lead</td></tr>
+      <tr><td>Confirmation rate</td><td>High-risk COD confirmed or paid ÷ high-risk COD</td><td>n/a (new)</td><td>≥ 70%</td><td>Ops</td></tr>
+      <tr><td>False-cancel rate</td><td>Auto-cancelled, 0 prior RTO, reorder within 7 days ÷ auto-cancelled</td><td>n/a (new)</td><td>≤ 10%</td><td>Product</td></tr>
+      <tr><td>RTO cost leakage (₹)</td><td>RTO count × loaded cost per RTO</td><td>~₹7.5 cr/yr</td><td>−₹2.5 cr/yr</td><td>Finance</td></tr>
+      <tr><td>RTO-adjusted CAC</td><td>Marketing spend ÷ delivered first orders</td><td>not in dataset</td><td>−10%</td><td>Growth</td></tr>
+      <tr><td>Risk-score capture @20%</td><td>% of RTOs in the riskiest 20% of orders</td><td>51%</td><td>≥ 50%</td><td>Analytics</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="muted">Full KPI dictionary with grain and source: <a href="https://github.com/payaswini126/cod-rto-reduction-ba-case-study/blob/main/docs/06_kpi_definitions.md">docs/06_kpi_definitions.md</a>. SQL for each baseline: <a href="https://github.com/payaswini126/cod-rto-reduction-ba-case-study/blob/main/sql/rto_kpis.sql">sql/rto_kpis.sql</a>.</p>
+</section>
+
+<section id="deliverables" class="wrap">
+  <h2>8. Deliverables</h2>
+  <div class="deliv">
+    <a href="https://github.com/payaswini126/cod-rto-reduction-ba-case-study/blob/main/docs/01_BRD.md"><strong>Business Requirements Document</strong><span>Objectives, scope, BR/FR/NFR, risks</span></a>
+    <a href="https://github.com/payaswini126/cod-rto-reduction-ba-case-study/blob/main/docs/02_stakeholder_analysis.md"><strong>Stakeholder analysis</strong><span>Register, power-interest grid, RACI, elicitation plan</span></a>
+    <a href="https://github.com/payaswini126/cod-rto-reduction-ba-case-study/blob/main/docs/03_process_maps.md"><strong>AS-IS &amp; TO-BE process maps</strong><span>Mermaid flows, NDR swimlane</span></a>
+    <a href="https://github.com/payaswini126/cod-rto-reduction-ba-case-study/blob/main/docs/04_user_stories.md"><strong>User stories</strong><span>11 stories with Given/When/Then acceptance criteria</span></a>
+    <a href="https://github.com/payaswini126/cod-rto-reduction-ba-case-study/blob/main/docs/05_gap_analysis.md"><strong>Gap analysis</strong><span>Gaps + capability heat map</span></a>
+    <a href="https://github.com/payaswini126/cod-rto-reduction-ba-case-study/blob/main/docs/06_kpi_definitions.md"><strong>KPI dictionary</strong><span>Formula, baseline, target, owner</span></a>
+    <a href="https://github.com/payaswini126/cod-rto-reduction-ba-case-study/blob/main/deliverables/requirements_traceability_matrix.xlsx"><strong>Requirements Traceability Matrix (.xlsx)</strong><span>Formatted Excel RTM</span></a>
+    <a href="https://github.com/payaswini126/cod-rto-reduction-ba-case-study/blob/main/deliverables/requirements_traceability_matrix.csv"><strong>Requirements Traceability Matrix (.csv)</strong><span>Same RTM as CSV</span></a>
+    <a href="https://github.com/payaswini126/cod-rto-reduction-ba-case-study/blob/main/sql/rto_kpis.sql"><strong>KPI SQL</strong><span>SQLite KPI layer</span></a>
+    <a href="https://github.com/payaswini126/cod-rto-reduction-ba-case-study/blob/main/outputs/findings.md"><strong>Analysis &amp; business case</strong><span>Auto-generated findings</span></a>
+    <a href="https://github.com/payaswini126/cod-rto-reduction-ba-case-study/blob/main/analysis/rto_analysis.py"><strong>Analysis code</strong><span>KPIs, charts, risk score, TO-BE simulation</span></a>
+    <a href="https://github.com/payaswini126/cod-rto-reduction-ba-case-study/blob/main/data/generate_synthetic_orders.py"><strong>Synthetic data generator</strong><span>40,000 calibrated orders</span></a>
+  </div>
+  <p class="muted">Tech stack: Python (pandas, NumPy, matplotlib), SQLite SQL, openpyxl, Mermaid, Markdown.</p>
+</section>
+
+<section id="limitations" class="wrap">
+  <h2>9. Limitations</h2>
+  <ul>
+    <li>Synthetic data: the effect sizes for the TO-BE levers are assumptions informed by industry reports, not measured results. In a real engagement each lever would be A/B tested.</li>
+    <li>The risk score is rule-based, for explainability. With real data, a gradient-boosted model could be compared against it.</li>
+    <li>Cost per RTO varies by brand, weight slab and courier contract, so the sensitivity range is shown.</li>
+  </ul>
+</section>
+
+<section id="sources" class="wrap">
+  <h2>Sources</h2>
+  <ol class="sources">
+    <li id="s1">ClickPost: <em>Ecommerce RTO Statistics India 2026: Rates by Category &amp; City</em>. <a href="https://www.clickpost.ai/blog/ecommerce-rto-statistics-india">clickpost.ai</a></li>
+    <li id="s2">Shipway <em>ShipNotes</em> (FY25), via MediaBrief: <em>26% RTO rate on CoD orders across India</em>. <a href="https://mediabrief.com/shipnotes-reveals-26-rto-rate-on-cod-orders-across-india/">mediabrief.com</a></li>
+    <li id="s3">Unicommerce: <em>India D2C Report 2026 (operations, RTO &amp; growth data)</em>. <a href="https://unicommerce.com/india-d2c-report-2026-april/">unicommerce.com</a></li>
+    <li id="s4">Razorpay: <em>The True Cost of COD Returns for Indian D2C Brands</em>. <a href="https://razorpay.com/blog/business-banking/the-true-cost-of-cod-returns-for-indian-d2c-brands/">razorpay.com</a></li>
+    <li id="s5"><em>Economic Impact of Discoverability of Localities and Addresses in India</em> (arXiv:1802.04625). <a href="https://arxiv.org/pdf/1802.04625">arxiv.org</a></li>
+    <li id="s6"><em>What is the right Addressing scheme for India?</em> (arXiv:1801.06540). <a href="https://arxiv.org/html/1801.06540">arxiv.org</a></li>
+    <li id="s7">India Post / Department of Posts: <em>DIGIPIN technical document</em>. <a href="https://www.indiapost.gov.in/documents/offerings/intiatives/DIGIPIN_Technical_document.pdf">indiapost.gov.in</a></li>
+    <li id="s8">RetailTribe: <em>Cash on delivery: the festive RTO cost sellers miss</em>. <a href="https://www.retailtribe.in/e-commerce/cash-on-delivery-58-percent-festive-rto-cost">retailtribe.in</a></li>
+  </ol>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p><strong>Payaswini N</strong> · Business Analyst</p>
+    <p><a href="https://github.com/payaswini126">GitHub</a> · <a href="https://payaswini-portfolio-seven.vercel.app/">Portfolio</a> · <a href="https://github.com/payaswini126/cod-rto-reduction-ba-case-study">Source repo</a></p>
+    <p class="muted">Order data is synthetic and calibrated to the cited public reports. Figures show the method and magnitudes, not a real brand's numbers. MIT License.</p>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
